@@ -1,5 +1,6 @@
 package com.rentvideo.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.rentvideo.models.enums.AvailabilityStatus;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,6 +21,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
@@ -45,6 +47,12 @@ public class Video {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
+    @JsonIgnore
+    @OneToMany(mappedBy = "video", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private List<Rental> rentals = new ArrayList<>();
+    @JsonIgnore
+    @OneToMany(mappedBy = "video", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private List<RentalHistory> rentalHistories = new ArrayList<>();
     @CreatedDate
     private Date createdAt;
     @LastModifiedDate
@@ -56,6 +64,7 @@ public class Video {
         this.genre = videoBuilder.getGenre();
         this.availabilityStatus = videoBuilder.getAvailabilityStatus();
         this.url = videoBuilder.getUrl();
+        this.user = videoBuilder.getUser();
     }
 
     public static VideoBuilder builder(){
@@ -70,6 +79,7 @@ public class Video {
         private String genre;
         private AvailabilityStatus availabilityStatus;
         private String url;
+        private User user;
 
         public VideoBuilder setTitle(String title) {
             this.title = title;
@@ -89,6 +99,10 @@ public class Video {
         }
         public VideoBuilder setUrl(String url) {
             this.url = url;
+            return this;
+        }
+        public VideoBuilder setUser(User user) {
+            this.user = user;
             return this;
         }
         public VideoBuilder setSavedFields(Video video) {

@@ -38,16 +38,17 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User signupUser(SignupRequestDto signupRequestDto) throws UserAlreadyPresentException {
-        System.out.println("========================signupUser s "+signupRequestDto);
         boolean isEmail = signupRequestDto.getEmail().isEmpty() ? false : true;
         if (userRepository.existsByEmail(signupRequestDto.getEmail()) || userRepository.existsByUserName(signupRequestDto.getUserName())) {
             throw new UserAlreadyPresentException("Email or username already exists");
         }
+
         User userToSave = User.builder()
             .setUserName(signupRequestDto.getUserName())
             .setEmail(signupRequestDto.getEmail())
             .setPassword(passwordEncoder.encode(signupRequestDto.getPassword()))
             .build();
+
         return userRepository.save(userToSave);
     }
 
@@ -120,10 +121,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        System.out.println("========================loadUserByUsername "+email);
         User user = userRepository.findByEmail(email)
             .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
-        System.out.println("========================user "+user);
+
         return org.springframework.security.core.userdetails.User.builder()
             .username(user.getEmail())
             .password(user.getPassword())

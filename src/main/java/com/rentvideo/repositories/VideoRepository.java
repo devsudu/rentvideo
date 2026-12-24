@@ -9,5 +9,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface VideoRepository extends JpaRepository<Video, Long> {
-
+    boolean existsByVideoIdAndUser_UserId(Long videoId, Long userId);
+    List<Video> findAllVideosByUser_userId(Long userId);
+    List<Video> findAllByUser_UserId(Long userId);
 }

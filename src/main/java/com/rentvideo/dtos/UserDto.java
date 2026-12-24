@@ -22,7 +22,7 @@ public class UserDto {
     private String userName;
     private String email;
     private UserRole userRole;
-    private String password;
+    // private String password;
     private Date createdAt;
     private Date updatedAt;
 
@@ -34,7 +34,7 @@ public class UserDto {
         this.userName = user.getUsername();
         this.email = user.getEmail();
         this.userRole = user.getUserRole();
-        this.password = user.getPassword();
+        // this.password = user.getPassword();
     }
 
     public static UserDto from(User user) throws UserNotFoundException{

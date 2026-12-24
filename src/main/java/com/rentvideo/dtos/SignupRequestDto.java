@@ -19,12 +19,12 @@ public class SignupRequestDto {
     private String email;
     private String password;
 
-    private SignupRequestDto(User user) throws UserNotFoundException{
-        if(user == null) throw new UserNotFoundException("User not found exception");
-        this.userName = user.getUsername();
-        this.email = user.getEmail();
-        this.password = user.getPassword();
-    }
+    // private SignupRequestDto(User user) throws UserNotFoundException{
+    //     if(user == null) throw new UserNotFoundException("User not found exception");
+    //     this.userName = user.getUsername();
+    //     this.email = user.getEmail();
+    //     this.password = user.getPassword();
+    // }
 
     public boolean validateDto() throws RequiredParamException{
         if(this.email.isBlank() && this.userName.isBlank()) throw new RequiredParamException("userName or email is required param");

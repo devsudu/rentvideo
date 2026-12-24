@@ -32,7 +32,7 @@ public class VideoController {
     private UserService userService;
 
     @PostMapping
-    public ResponseEntity<VideoDto> createVideo(@RequestBody GetVideoDto getVideoDto) throws RequiredParamException{
+    public ResponseEntity<VideoDto> createVideo(@RequestBody GetVideoDto getVideoDto) throws RequiredParamException, UserNotFoundException{
         getVideoDto.validateVideo();
         Video newVideo = videoService.createVideo(getVideoDto);
         VideoDto videoDtoRes = VideoDto.from(newVideo);

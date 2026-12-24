@@ -41,6 +41,7 @@ public class SecurityConfig{
                 httpSecurity.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/v1/user/sign-up", "/api/v1/user/login").permitAll()
                 // .requestMatchers(HttpMethod.GET, "/api/v1/video/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/video/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PATCH, "/api/v1/video/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/v1/video/**").hasRole("ADMIN")
                 .anyRequest().authenticated());

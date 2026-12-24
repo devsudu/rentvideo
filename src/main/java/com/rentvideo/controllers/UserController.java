@@ -41,7 +41,6 @@ public class UserController {
 
     @PostMapping("/login")
     public ResponseEntity<UserDto> loginUser(@RequestBody EmailLoginRequestDto emailloginRequestDto) throws RequiredParamException, UserNotFoundException, UserNotFoundException, PasswordMismatchException{
-        System.out.println("========================loginUser "+emailloginRequestDto);
         emailloginRequestDto.validateDto();
         User fetchedUser = userService.loginUser(emailloginRequestDto);
         UserDto userDtoRes = UserDto.from(fetchedUser);
@@ -58,11 +57,9 @@ public class UserController {
 
     @GetMapping
     public ResponseEntity<UserDto> getUserById(@RequestParam("id") Long userId) throws UserNotFoundException{
-        System.out.println("========================getUserById "+userId);
+
         User user = userService.getById(userId);
-        System.out.println("========================user c "+user);
         UserDto userDtoRes = UserDto.from(user);
-        System.out.println("========================userDtoRes "+userDtoRes);
         return new ResponseEntity<UserDto>(userDtoRes, HttpStatus.OK);
     }
 

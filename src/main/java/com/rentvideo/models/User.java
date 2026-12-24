@@ -1,5 +1,6 @@
 package com.rentvideo.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.rentvideo.models.enums.UserRole;
 
 import lombok.Getter;
@@ -35,7 +36,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 @Entity
 @Getter
 @NoArgsConstructor
-@ToString(exclude = "videos")
+@ToString(exclude = {"videos", "rentals", "rentalHistories"})
 @EntityListeners(AuditingEntityListener.class)
 @Table(name = "users")
 public class User implements UserDetails {
@@ -55,8 +56,15 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     private UserRole userRole;
     // @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<Video> videos = new ArrayList<>();
+    @JsonIgnore
+    @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private List<Rental> rentals = new ArrayList<>();
+    @JsonIgnore
+    @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private List<RentalHistory> rentalHistories = new ArrayList<>();
     @CreatedDate
     private Date createdAt;
     @LastModifiedDate

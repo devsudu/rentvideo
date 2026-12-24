@@ -4,10 +4,13 @@ import java.util.List;
 import java.util.Optional;
 
 import com.rentvideo.dtos.GetVideoDto;
+import com.rentvideo.models.User;
 import com.rentvideo.models.Video;
 import com.rentvideo.models.enums.AvailabilityStatus;
 import com.rentvideo.repositories.VideoRepository;
+import com.rentvideo.services.UserService;
 import com.rentvideo.services.VideoService;
+import com.rentvideo.exceptions.UserNotFoundException;
 import com.rentvideo.exceptions.VideoNotFoundException;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,17 +19,25 @@ import org.springframework.stereotype.Service;
 @Service
 public class VideoServiceImpl implements VideoService {
 
-    @Autowired
     private VideoRepository videoRepository;
+    private UserService userService;
+
+    public VideoServiceImpl(VideoRepository videoRepository, UserService userService){
+        this.videoRepository = videoRepository;
+        this.userService = userService;
+    }
 
     @Override
-    public Video createVideo(GetVideoDto getVideoDto) {
+    public Video createVideo(GetVideoDto getVideoDto) throws UserNotFoundException {
+        User user = userService.getById(getVideoDto.getUserId());
+        
         Video videoToSave = Video.builder()
             .setTitle(getVideoDto.getTitle())
             .setDirector(getVideoDto.getDirector())
             .setGenre(getVideoDto.getGenre())
             .setAvailabilityStatus(AvailabilityStatus.AVAILABLE)
             .setUrl(getVideoDto.getUrl())
+            .setUser(user)
             .build();
 
         return videoRepository.save(videoToSave);

@@ -4,10 +4,11 @@ import java.util.List;
 
 import com.rentvideo.dtos.GetVideoDto;
 import com.rentvideo.models.Video;
+import com.rentvideo.exceptions.UserNotFoundException;
 import com.rentvideo.exceptions.VideoNotFoundException;
 
 public interface VideoService {
-    Video createVideo(GetVideoDto getVideoDto);
+    Video createVideo(GetVideoDto getVideoDto) throws UserNotFoundException;
 
     Video getVideoById(Long videoId) throws VideoNotFoundException;
 

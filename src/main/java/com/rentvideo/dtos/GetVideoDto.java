@@ -19,6 +19,7 @@ private Long videoId;
     private String director;
     private String genre;
     private String url;
+    private Long userId;
 
     public boolean validateVideo() throws RequiredParamException{
         if(this.title == null || this.title.isBlank()) throw new RequiredParamException("title is required param");
