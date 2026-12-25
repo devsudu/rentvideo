@@ -8,17 +8,19 @@ import com.rentvideo.dtos.UserDto;
 import com.rentvideo.dtos.GetUserDto;
 import com.rentvideo.dtos.SignupRequestDto;
 import com.rentvideo.dtos.EmailLoginRequestDto;
+import com.rentvideo.models.Token;
 import com.rentvideo.models.User;
 import com.rentvideo.models.enums.UserRole;
 import com.rentvideo.exceptions.UserNotFoundException;
 import com.rentvideo.exceptions.PasswordMismatchException;
+import com.rentvideo.exceptions.TokenGenerationFailedException;
 import com.rentvideo.exceptions.UserAlreadyPresentException;
 
 
 public interface UserService extends UserDetailsService {
     User signupUser(SignupRequestDto signupRequestDto) throws UserAlreadyPresentException;
 
-    User loginUser(EmailLoginRequestDto emailLoginRequestDto) throws UserNotFoundException, PasswordMismatchException;
+    Token loginUser(EmailLoginRequestDto emailLoginRequestDto) throws UserNotFoundException, PasswordMismatchException, TokenGenerationFailedException;
 
     User updateUserByEmail(GetUserDto getUserDto) throws UserNotFoundException;
 

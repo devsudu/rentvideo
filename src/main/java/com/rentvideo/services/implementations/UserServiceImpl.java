@@ -8,14 +8,17 @@ import com.rentvideo.dtos.UserDto;
 import com.rentvideo.dtos.GetUserDto;
 import com.rentvideo.dtos.SignupRequestDto;
 import com.rentvideo.dtos.EmailLoginRequestDto;
+import com.rentvideo.models.Token;
 import com.rentvideo.models.User;
 import com.rentvideo.models.Video;
 import com.rentvideo.models.enums.UserRole;
 import com.rentvideo.repositories.UserRepository;
+import com.rentvideo.services.TokenService;
 import com.rentvideo.services.UserService;
 import com.rentvideo.exceptions.UserNotFoundException;
 import com.rentvideo.exceptions.UserAlreadyPresentException;
 import com.rentvideo.exceptions.PasswordMismatchException;
+import com.rentvideo.exceptions.TokenGenerationFailedException;
 
 import org.springframework.context.annotation.Lazy;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,11 +33,20 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 @Service
 public class UserServiceImpl implements UserService {
 
-    @Autowired
-    private UserRepository userRepository;
-    @Autowired
-    @Lazy
-    private PasswordEncoder passwordEncoder;
+    // @Autowired
+    // private UserRepository userRepository;
+    // @Autowired
+    // @Lazy
+    // private PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final TokenService tokenService;
+
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, TokenService tokenService){
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.tokenService = tokenService;
+    }
 
     @Override
     public User signupUser(SignupRequestDto signupRequestDto) throws UserAlreadyPresentException {
@@ -53,12 +65,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User loginUser(EmailLoginRequestDto emailLoginRequestDto) throws UserNotFoundException, PasswordMismatchException {
+    public Token loginUser(EmailLoginRequestDto emailLoginRequestDto) throws UserNotFoundException, PasswordMismatchException, TokenGenerationFailedException {
         User fetchedUser = getByEmail(emailLoginRequestDto.getEmail());
         if(!passwordEncoder.matches(emailLoginRequestDto.getPassword(), fetchedUser.getPassword())){
             throw new PasswordMismatchException("Wrong password pls user correct credentials");
         }
-        return fetchedUser;
+        Token token = tokenService.createToken(fetchedUser);
+        return token;
     }
 
     @Override

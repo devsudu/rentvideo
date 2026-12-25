@@ -34,4 +34,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, String>> handleVideoAlreadyRentedException(VideoAlreadyRentedException exception){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", exception.getMessage() != null ? exception.getMessage() : "Resource Already rented"));
     }
+    
+    @ExceptionHandler({TokenGenerationFailedException.class})
+    public ResponseEntity<Map<String, String>> handleTokenGenerationException(TokenGenerationFailedException exception){
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("error", exception.getMessage() != null ? exception.getMessage() : "Resource generation failed"));
+    }
 }

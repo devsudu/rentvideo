@@ -36,7 +36,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 @Entity
 @Getter
 @NoArgsConstructor
-@ToString(exclude = {"videos", "rentals", "rentalHistories"})
+@ToString(exclude = {"videos", "rentals", "rentalHistories", "tokens"})
 @EntityListeners(AuditingEntityListener.class)
 @Table(name = "users")
 public class User implements UserDetails {
@@ -65,6 +65,9 @@ public class User implements UserDetails {
     @JsonIgnore
     @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<RentalHistory> rentalHistories = new ArrayList<>();
+    @JsonIgnore
+    @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private List<Token> tokens = new ArrayList<>();
     @CreatedDate
     private Date createdAt;
     @LastModifiedDate

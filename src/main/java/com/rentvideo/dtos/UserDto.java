@@ -3,10 +3,7 @@ package com.rentvideo.dtos;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
-import java.util.stream.Collectors;
 
 import com.rentvideo.exceptions.UserNotFoundException;
 import com.rentvideo.exceptions.RequiredParamException;
@@ -22,7 +19,6 @@ public class UserDto {
     private String userName;
     private String email;
     private UserRole userRole;
-    // private String password;
     private Date createdAt;
     private Date updatedAt;
 

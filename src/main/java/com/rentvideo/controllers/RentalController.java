@@ -24,6 +24,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -40,6 +41,7 @@ public class RentalController {
     private RentalService rentalService;
 
     @PostMapping("/videos/{videoId}/rent")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<RentalDto> createRental(@RequestBody CreateRentalDto createRentalDto) throws RequiredParamException, InvalidRentalIdException, UserNotFoundException, VideoNotFoundException, VideoAlreadyRentedException{
         createRentalDto.validateCreateRentalDto();
         Rental newRental = rentalService.createRental(createRentalDto);
@@ -48,6 +50,7 @@ public class RentalController {
     }
 
     @GetMapping("/rentalId")
+    @PreAuthorize("hasRole('ROLE_CUSTOMER')")
     public ResponseEntity<RentalDto> getRentalById(@RequestParam("id") Long rentalId) throws VideoNotFoundException, InvalidRentalIdException, UserNotFoundException{
         Rental rental = rentalService.getRentalById(rentalId);
         RentalDto rentalDto = RentalDto.from(rental);
@@ -55,6 +58,7 @@ public class RentalController {
     }
     
     @GetMapping("/userId")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<List<RentalDto>> getRentalByUserId(@RequestParam("id") Long userId) throws VideoNotFoundException, InvalidRentalIdException, UserNotFoundException, RequiredParamException{
         List<Rental> rentalList = rentalService.getRentalByUserId(userId);
         List<RentalDto> rentalDtosList = rentalList.stream().map(rental -> {
@@ -83,6 +87,7 @@ public class RentalController {
     // }
 
     @PatchMapping("/books/{rentalId}/return")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<RentalDto> returnRental(@PathVariable("rentalId") Long rentalId) throws RequiredParamException, InvalidRentalIdException, UserNotFoundException, VideoNotFoundException, VideoAlreadyRentedException, VideoRentalNotFoundException{
         Rental deletedRental = rentalService.returnRental(rentalId);
         RentalDto rentalDtoRes = RentalDto.from(deletedRental);
